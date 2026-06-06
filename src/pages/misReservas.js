@@ -1,4 +1,4 @@
-// Pagina con las reservas del usuario que inicio sesion
+// pagina con las reservas del usuario que inicio sesion
 
 import {
   getReservasDeUsuario,
@@ -10,30 +10,30 @@ import {
 import { getUsuario } from "../auth.js";
 import { mostrarAlerta } from "../router.js";
 
-// Guardo las funciones aqui para usar el nombre de la pelicula
+// guardo las funciones aqui para usar el nombre de la pelicula
 let funciones = [];
 
-// Busca el nombre de la pelicula de una funcion
+// busco el nombre de la pelicula de una funcion
 function nombrePelicula(funcionId) {
   const f = funciones.find((x) => x.id === funcionId);
   return f ? f.pelicula : "?";
 }
 
-// Dibuja la tabla con las reservas del usuario
+// muestro la tabla con las reservas del usuario
 export async function render() {
   const usuario = getUsuario();
   const reservas = await getReservasDeUsuario(usuario.id);
   funciones = await getFunciones();
 
-  // Si no tiene reservas muestro un mensaje
+  // si no tiene reservas muestro un mensaje
   if (reservas.length === 0) {
     return `<h1>My Reservations</h1><p>You have no reservations yet.</p>`;
   }
 
-  // Armo una fila por cada reserva
+  // hago una fila por cada reserva
   let filas = "";
   reservas.forEach((r) => {
-    // Solo se puede editar o cancelar si no esta cancelada
+    // solo se puede editar o cancelar si no esta cancelada
     const activa = r.estado !== "cancelada";
 
     filas += `
@@ -61,26 +61,26 @@ export async function render() {
   `;
 }
 
-// Activa los botones de editar y cancelar
+// activa los botones de editar y cancelar
 export function init() {
-  // Botones para editar
+  // botones para editar
   document.querySelectorAll(".btnEditar").forEach((boton) => {
     boton.addEventListener("click", () => editar(Number(boton.dataset.id)));
   });
 
-  // Botones para cancelar
+  // botones para cancelar
   document.querySelectorAll(".btnCancelar").forEach((boton) => {
     boton.addEventListener("click", () => cancelar(Number(boton.dataset.id)));
   });
 }
 
-// Cambia la cantidad de entradas de una reserva
+// cambia la cantidad de entradas de una reserva
 async function editar(reservaId) {
   const usuario = getUsuario();
   const reservas = await getReservasDeUsuario(usuario.id);
   const reserva = reservas.find((r) => r.id === reservaId);
 
-  // Pregunto cuantas entradas quiere ahora
+  // pregunto cuantas entradas quiere ahora
   const texto = prompt("New number of tickets:", reserva.entradas);
   if (texto === null) return;
   const nuevas = Number(texto);
@@ -90,9 +90,9 @@ async function editar(reservaId) {
     return;
   }
 
-  // Traigo la funcion para revisar los cupos
+  // traigo la funcion para revisar los cupos
   const funcion = await getFuncion(reserva.funcionId);
-  // La diferencia es cuantos cupos hay que quitar (o devolver si es negativa)
+  // la diferencia es cuantos cupos hay que quitar (o devolver si es negativa)
   const diferencia = nuevas - reserva.entradas;
 
   if (diferencia > funcion.disponibles) {
@@ -100,7 +100,7 @@ async function editar(reservaId) {
     return;
   }
 
-  // Guardo las nuevas entradas y ajusto los cupos
+  // guardo las nuevas entradas y ajusto los cupos
   await actualizarReserva(reservaId, { entradas: nuevas });
   await actualizarFuncion(reserva.funcionId, {
     disponibles: funcion.disponibles - diferencia,
@@ -110,16 +110,16 @@ async function editar(reservaId) {
   location.reload();
 }
 
-// Cancela una reserva y devuelve los cupos
+// cancela una reserva y devuelve los cupos
 async function cancelar(reservaId) {
   const usuario = getUsuario();
   const reservas = await getReservasDeUsuario(usuario.id);
   const reserva = reservas.find((r) => r.id === reservaId);
 
-  // Cambio el estado a cancelada
+  // cambio el estado a cancelada
   await actualizarReserva(reservaId, { estado: "cancelada" });
 
-  // Devuelvo los cupos a la funcion
+  // devuelvo los cupos a la funcion
   const funcion = await getFuncion(reserva.funcionId);
   await actualizarFuncion(reserva.funcionId, {
     disponibles: funcion.disponibles + reserva.entradas,

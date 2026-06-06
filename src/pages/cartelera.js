@@ -1,17 +1,17 @@
-// Pagina de la cartelera: muestra las funciones y deja reservar
+// pagina de la cartelera: muestra las funciones y deja reservar
 
 import { getFunciones, getFuncion, crearReserva, actualizarFuncion } from "../api.js";
 import { getUsuario } from "../auth.js";
 import { mostrarAlerta } from "../router.js";
 
-// Dibuja todas las funciones en tarjetas
+// dibuja todas las funciones en tarjetas
 export async function render() {
   const funciones = await getFunciones();
 
-  // Hago una tarjeta por cada funcion
+  // hago una tarjeta para cada funcion
   let tarjetas = "";
   funciones.forEach((f) => {
-    // Se puede reservar solo si esta activa y tiene cupos
+    // se puede reservar solo si esta activa y tiene cupos
     const sePuede = f.estado === "activa" && f.disponibles > 0;
 
     tarjetas += `
@@ -26,9 +26,9 @@ export async function render() {
             ${
               sePuede
                 ? `<div class="input-group">
-                     <input type="number" class="form-control entradas" min="1" value="1" />
-                     <button class="btn btn-rosa btnReservar" data-id="${f.id}">Book</button>
-                   </div>`
+                      <input type="number" class="form-control entradas" min="1" value="1" />
+                      <button class="btn btn-rosa btnReservar" data-id="${f.id}">Book</button>
+                    </div>`
                 : `<button class="btn btn-secondary" disabled>Not available</button>`
             }
           </div>
@@ -43,7 +43,7 @@ export async function render() {
   `;
 }
 
-// Activa los botones de reservar
+// activa los botones de reservar
 export function init() {
   const botones = document.querySelectorAll(".btnReservar");
 
@@ -59,30 +59,30 @@ export function init() {
   });
 }
 
-// Hace la reserva si se cumplen las reglas
+// hace la reserva si se cumplen las reglas
 async function reservar(funcionId, entradas) {
-  // Reviso que ponga un numero valido
+  // reviso que ponga un numero valido
   if (entradas < 1) {
     mostrarAlerta("You must book at least 1 ticket", "danger");
     return;
   }
 
-  // Traigo la funcion para revisar los cupos en ese momento
+  // traigo la funcion para revisar los cupos en ese momento
   const funcion = await getFuncion(funcionId);
 
-  // Regla: una funcion cancelada no recibe reservas
+  // aqui se evita que una funcion cancelada tenga reservas
   if (funcion.estado === "cancelada") {
     mostrarAlerta("This function is cancelled", "danger");
     return;
   }
 
-  // Regla: no se pueden reservar mas entradas que las disponibles
+  // evitamos que se puedan reservar mas entradas que las disponibles
   if (entradas > funcion.disponibles) {
     mostrarAlerta("There are not enough seats", "danger");
     return;
   }
 
-  // Creo la reserva con estado pendiente
+  // creo la reserva con estado pendiente
   const usuario = getUsuario();
   await crearReserva({
     usuarioId: usuario.id,
@@ -92,7 +92,7 @@ async function reservar(funcionId, entradas) {
     estado: "pendiente",
   });
 
-  // Actualizo los cupos disponibles de la funcion
+  // actualizo los cupos disponibles de la funcion
   await actualizarFuncion(funcionId, {
     disponibles: funcion.disponibles - entradas,
   });

@@ -1,9 +1,9 @@
-// Pagina de inicio de sesion
+// pagina de inicio de sesion
 
 import { login } from "../auth.js";
 import { irA } from "../router.js";
 
-// Dibuja el formulario de login
+// muestra el formulario de login
 export function render() {
   return `
     <div class="caja-login">
@@ -32,11 +32,11 @@ export function render() {
   `;
 }
 
-// Activa el formulario de login
+// activa el formulario de login
 export function init() {
   const form = document.getElementById("formLogin");
 
-  // Cuando se envia el formulario, intento iniciar sesion
+  // cuando se envia el formulario, intento iniciar sesion
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const email = document.getElementById("email").value;
@@ -46,7 +46,7 @@ export function init() {
       await login(email, password);
       irA("/cartelera");
     } catch (error) {
-      // Si algo falla, muestro el mensaje de error
+      // si algo falla, muestro el mensaje de error
       document.getElementById("errorLogin").textContent = error.message;
     }
   });

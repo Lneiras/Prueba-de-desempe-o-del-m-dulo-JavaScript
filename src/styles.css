@@ -1,30 +1,30 @@
-/* Colores principales del tema rosa */
+/* colores principales */
 :root {
-  --rosa: #90335ed9;
-  --rosa-claro: #f6e4eb;
-  --lila: #643879;
-  --fondo: #c8afbb;
+  --rosa: #ee7db7;
+  --rosa-claro: #bd8ea0;
+  --lila: #9e57bee6;
+  --fondo: #fff5fa;
 }
 
-/* Estilo general de la pagina */
+
 body {
   background-color: var(--fondo);
   font-family: "Quicksand", sans-serif;
   color: #5a3d4d;
 }
 
-/* Titulos un poco mas gruesos */
+
 h1, h2, h3 {
   font-weight: 700;
   color: var(--rosa);
 }
 
-/* Menu de arriba en color rosa */
+
 .navbar-rosa {
   background-color: var(--rosa);
 }
 
-/* Los enlaces del menu en blanco */
+
 .navbar-rosa .nav-link,
 .navbar-rosa .navbar-brand {
   color: white;
@@ -34,7 +34,7 @@ h1, h2, h3 {
   color: var(--rosa-claro);
 }
 
-/* Botones principales en rosa */
+/* Botones principales */
 .btn-rosa {
   background-color: var(--rosa);
   border: none;
@@ -47,7 +47,7 @@ h1, h2, h3 {
   color: white;
 }
 
-/* Botones secundarios en lila clarito */
+/* Botones secundarios */
 .btn-lila {
   background-color: var(--lila);
   border: none;
@@ -60,21 +60,21 @@ h1, h2, h3 {
   color: white;
 }
 
-/* Tarjetas redondeadas y con sombrita suave */
+/* Tarjetas */
 .card {
   border: none;
   border-radius: 20px;
   box-shadow: 0 4px 12px rgba(231, 90, 156, 0.15);
 }
 
-/* Encabezado rosa clarito en las tarjetas */
+
 .card-header {
   background-color: var(--rosa-claro);
   border-radius: 20px 20px 0 0 !important;
   font-weight: 600;
 }
 
-/* Cajas de texto redondeadas */
+
 .form-control, .form-select {
   border-radius: 15px;
   border: 1px solid var(--rosa-claro);
@@ -85,7 +85,7 @@ h1, h2, h3 {
   box-shadow: 0 0 0 0.2rem rgba(231, 90, 156, 0.2);
 }
 
-/* Tabla con cabecera rosada */
+
 .table thead {
   background-color: var(--rosa-claro);
 }

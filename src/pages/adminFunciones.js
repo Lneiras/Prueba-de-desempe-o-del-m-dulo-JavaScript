@@ -1,4 +1,4 @@
-// Pagina del admin para crear, editar y borrar funciones
+// pagina del admin para crear, editar y borrar las funciones
 
 import {
   getFunciones,
@@ -9,14 +9,14 @@ import {
 } from "../api.js";
 import { mostrarAlerta } from "../router.js";
 
-// Aqui guardo el id de la funcion que estoy editando (null = creando)
+// aqui guardo el id de la funcion que estoy editando (null = creando)
 let editandoId = null;
 
-// Dibuja el formulario y la tabla de funciones
+// con esto dibujo el formulario y la tabla de funciones
 export async function render() {
   const funciones = await getFunciones();
 
-  // Armo una fila por cada funcion
+  // esto hace que se cree una fila para cada funicon
   let filas = "";
   funciones.forEach((f) => {
     filas += `
@@ -66,27 +66,27 @@ export async function render() {
   `;
 }
 
-// Activa el formulario y los botones de la tabla
+// esto activa el formulario y los botones de la tabla
 export function init() {
-  // Cuando se envia el formulario, guardo la funcion
+  // la funcion se guarda al enviar el formulario
   document.getElementById("formFuncion").addEventListener("submit", guardar);
 
-  // Botones de editar: llenan el formulario
+  // botones de editar: llenan el formulario
   document.querySelectorAll(".btnEditar").forEach((boton) => {
     boton.addEventListener("click", () => cargarEnFormulario(Number(boton.dataset.id)));
   });
 
-  // Botones de borrar
+  // botones de borrar
   document.querySelectorAll(".btnBorrar").forEach((boton) => {
     boton.addEventListener("click", () => borrar(Number(boton.dataset.id)));
   });
 }
 
-// Guarda la funcion (crea una nueva o edita la que estaba)
+// guarda la funcion (crea una nueva o edita la que estaba)
 async function guardar(e) {
   e.preventDefault();
 
-  // Leo los datos del formulario
+  // leo los datos del formulario
   const pelicula = document.getElementById("pelicula").value;
   const sala = document.getElementById("sala").value;
   const fecha = document.getElementById("fecha").value;
@@ -94,18 +94,18 @@ async function guardar(e) {
   const capacidad = Number(document.getElementById("capacidad").value);
   const estado = document.getElementById("estado").value;
 
-  // Reviso que no haya campos vacios
+  // validamos que no hay espacios vacios
   if (!pelicula || !sala || !fecha || !hora || capacidad < 1) {
     mostrarAlerta("Please fill all the fields", "danger");
     return;
   }
 
   if (editandoId === null) {
-    // Creando: los cupos disponibles empiezan igual a la capacidad
+    // creando: los cupos disponibles empiezan igual a la capacidad
     await crearFuncion({ pelicula, sala, fecha, hora, capacidad, disponibles: capacidad, estado });
     mostrarAlerta("Function created!");
   } else {
-    // Editando: mantengo las entradas ya vendidas
+    // editando: mantengo las entradas ya vendidas
     const vieja = await getFuncion(editandoId);
     const vendidas = vieja.capacidad - vieja.disponibles;
     const disponibles = Math.max(0, capacidad - vendidas);
@@ -117,7 +117,7 @@ async function guardar(e) {
   location.reload();
 }
 
-// Llena el formulario con los datos de una funcion para editarla
+// llena el formulario con los datos de una funcion para editarla
 async function cargarEnFormulario(id) {
   const f = await getFuncion(id);
   document.getElementById("pelicula").value = f.pelicula;
@@ -129,7 +129,7 @@ async function cargarEnFormulario(id) {
   editandoId = id;
 }
 
-// Borra una funcion despues de confirmar
+// borra una funcion despues de confirmar
 async function borrar(id) {
   // Pido confirmacion antes de borrar
   if (!confirm("Delete this function?")) return;

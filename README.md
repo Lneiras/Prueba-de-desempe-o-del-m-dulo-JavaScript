@@ -2,20 +2,19 @@
 
 ## Description
 
-CineApp is a Single Page Application (SPA) to book cinema tickets. Users can browse
+CineApp is a *Single Page Application (SPA)* to book cinema tickets. Users can browse
 the available showtimes and book tickets, while administrators can manage the showtimes
 and all the reservations. The app uses authentication, roles (admin and user), session
 persistence and CRUD operations against a mock API made with json-server.
 
-This project was built as the deliverable for the JavaScript module test (`practicaJS.txt`),
-covering the mandatory requirements.
+
 
 ## Technologies used
 
-- JavaScript (Vanilla JS, ES Modules)
-- Vite (dev server and build)
-- Bootstrap 5 (with a custom pink theme)
-- json-server (fake REST API)
+- JavaScript 
+- Vite 
+- Bootstrap 5 
+- json-server 
 - Fetch API
 
 ## Installation
@@ -64,12 +63,13 @@ The data is stored in `db.json` with three resources: `usuarios`, `funciones` an
 ├── db.json
 ├── package.json
 ├── vite.config.js
+├── README.MD
 └── src/
     ├── main.js              # starts the app
     ├── api.js              # all the fetch calls
     ├── auth.js             # login and session
     ├── router.js           # hash router and navbar
-    ├── styles.css          # pink theme
+    ├── styles.css         
     └── pages/
         ├── login.js
         ├── cartelera.js     # showtimes + booking (user)
@@ -96,26 +96,12 @@ The data is stored in `db.json` with three resources: `usuarios`, `funciones` an
 Users cannot manage functions and cannot see other users' reservations. The permissions
 are checked in `src/router.js` before showing each page.
 
-## Business rules
-
-- You cannot book more tickets than the available seats.
-- A cancelled function cannot receive new reservations.
-- A user can only modify active (not cancelled) reservations.
-- Cancelled reservations cannot be reactivated.
-- The admin can manage any reservation.
-- The available seats are updated automatically when a reservation is created,
-  edited or cancelled.
 
 ## Technical decisions
 
-- I used Vanilla JS with Vite because the test asks for Vanilla JS and Vite makes it
-  easy to run and build the project.
-- The code is split into small files (api, auth, router and one file per page) so it is
-  easier to understand.
-- Each page has a `render()` function that returns the HTML and an `init()` function
-  that adds the events. This keeps the structure simple and repeated for every page.
-- The session is saved in localStorage so it stays after refreshing the page, and it is
-  removed on logout.
-- I used Bootstrap for the layout and added a custom pink theme in `styles.css`.
-- The available seats are updated with a PATCH to the function every time a reservation
-  changes, because json-server does not do it automatically.
+- I used Vite because it simplifies project execution and compilation.
+- The code is divided into small files (API, authentication, router, and one file per page) for easier understanding.
+- Each page has a `render()` function that returns the HTML and an `init()` function that adds the events. This keeps the structure simple and repeatable for each page.
+- The session is saved in localStorage, so it persists after the page refreshes and is deleted when the session ends.
+- I used Bootstrap for the design and added a custom pink theme in `styles.css`.
+- Available seats are updated with a PATCH function whenever a reservation changes, since the json-server doesn't do this automatically.
