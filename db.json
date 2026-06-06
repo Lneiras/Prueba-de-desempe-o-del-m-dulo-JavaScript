@@ -1,0 +1,181 @@
+{
+  "usuarios": [
+    {
+      "id": 1,
+      "nombre": "Laura Admin",
+      "email": "admin@cine.com",
+      "password": "admin123",
+      "rol": "admin"
+    },
+    {
+      "id": 2,
+      "nombre": "Ana Perez",
+      "email": "ana@cine.com",
+      "password": "user123",
+      "rol": "user"
+    },
+    {
+      "id": 3,
+      "nombre": "Sofia Gomez",
+      "email": "sofia@cine.com",
+      "password": "user123",
+      "rol": "user"
+    }
+  ],
+  "funciones": [
+    {
+      "id": 1,
+      "pelicula": "Barbie",
+      "sala": "Sala 1",
+      "fecha": "2026-06-20",
+      "hora": "18:00",
+      "capacidad": 50,
+      "disponibles": 44,
+      "estado": "activa"
+    },
+    {
+      "id": 2,
+      "pelicula": "Encanto",
+      "sala": "Sala 2",
+      "fecha": "2026-06-21",
+      "hora": "16:30",
+      "capacidad": 40,
+      "disponibles": 37,
+      "estado": "activa"
+    },
+    {
+      "id": 3,
+      "pelicula": "La La Land",
+      "sala": "Sala 3",
+      "fecha": "2026-06-22",
+      "hora": "20:00",
+      "capacidad": 30,
+      "disponibles": 28,
+      "estado": "activa"
+    },
+    {
+      "id": 4,
+      "pelicula": "Frozen",
+      "sala": "Sala 1",
+      "fecha": "2026-06-25",
+      "hora": "15:00",
+      "capacidad": 50,
+      "disponibles": 50,
+      "estado": "cancelada"
+    }
+  ],
+  "reservas": [
+    {
+      "id": 1,
+      "usuarioId": 2,
+      "funcionId": 1,
+      "entradas": 2,
+      "fecha": "2026-06-05",
+      "estado": "confirmada"
+    },
+    {
+      "id": 2,
+      "usuarioId": 3,
+      "funcionId": 3,
+      "entradas": 2,
+      "fecha": "2026-06-05",
+      "estado": "pendiente"
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 3
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 4
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 5
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 6
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 7
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 8
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 2,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 9
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 10
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 11
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "cancelada",
+      "id": 12
+    },
+    {
+      "usuarioId": 1,
+      "funcionId": 2,
+      "entradas": 3,
+      "fecha": "2026-06-06",
+      "estado": "pendiente",
+      "id": 13
+    },
+    {
+      "usuarioId": 2,
+      "funcionId": 1,
+      "entradas": 1,
+      "fecha": "2026-06-06",
+      "estado": "pendiente",
+      "id": 14
+    }
+  ]
+}
